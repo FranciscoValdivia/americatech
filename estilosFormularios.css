@@ -1,0 +1,314 @@
+/* ===================== FORMULARIOS COMPARTIDOS (Login + Registro) ===================== */
+
+/* Wrapper centrado */
+.login-wrapper,
+.registro-wrapper {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  background: var(--bg-deep);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fondo con efecto de rejilla + glow */
+.login-wrapper::before,
+.registro-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,92,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,92,0,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.login-wrapper::after,
+.registro-wrapper::after {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(204,51,0,0.08) 0%, transparent 65%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Tarjeta */
+.card-login,
+.card-registro {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: 16px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+  animation: cardEntrance 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* Línea superior de acento */
+.card-login::before,
+.card-registro::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+  border-radius: 16px 16px 0 0;
+}
+
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Ícono superior */
+.login-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px; height: 60px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  margin: 0 auto 24px;
+  position: relative;
+}
+.login-icon::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+  z-index: -1;
+  opacity: 0.6;
+}
+.login-icon i {
+  color: var(--neon-cyan);
+  font-size: 22px;
+  filter: drop-shadow(0 0 6px rgba(255,92,0,0.6));
+}
+
+/* Títulos */
+.card-login h2,
+.card-registro h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.descripcion {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  letter-spacing: 0.03em;
+}
+
+/* ===================== CAMPOS ===================== */
+.campo-entrada {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.campo-entrada input {
+  width: 100%;
+  padding: 12px 36px 12px 0;
+  font-size: 14px;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255,92,0,0.2);
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.campo-entrada input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px var(--bg-card) inset;
+  -webkit-text-fill-color: var(--text-primary);
+}
+
+.campo-entrada label {
+  position: absolute;
+  top: 12px; left: 0;
+  font-size: 13px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+.campo-entrada input:focus ~ label,
+.campo-entrada input:not(:placeholder-shown) ~ label {
+  top: -14px;
+  font-size: 10px;
+  color: var(--neon-cyan);
+}
+
+/* Línea animada */
+.linea-dinamica {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 0 8px rgba(255,92,0,0.5);
+}
+.campo-entrada input:focus ~ .linea-dinamica { width: 100%; }
+
+/* Botón ojo */
+.toggle-password {
+  position: absolute;
+  right: 0; top: 10px;
+  background: none; border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 0;
+  transition: color 0.2s;
+}
+.toggle-password:hover { color: var(--neon-cyan); }
+
+/* ===================== OPCIONES ===================== */
+.opciones-login {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+
+.recordar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+.recordar input[type="checkbox"] { accent-color: var(--neon-cyan); width: 14px; height: 14px; cursor: pointer; }
+.olvidaste {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  font-size: 12px;
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: text-shadow 0.2s;
+}
+.olvidaste:hover { text-shadow: 0 0 10px rgba(255,92,0,0.6); }
+
+/* ===================== BOTÓN PRINCIPAL ===================== */
+.boton-enviar {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+  color: var(--bg-deep);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s, box-shadow 0.3s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.boton-enviar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transition: left 0.5s;
+}
+.boton-enviar:hover::before { left: 100%; }
+.boton-enviar:hover {
+  box-shadow: 0 0 24px rgba(255,92,0,0.5), 0 8px 20px rgba(0,0,0,0.4);
+  transform: translateY(-2px);
+}
+.boton-enviar:active { transform: translateY(0); }
+
+/* ===================== SEPARADOR ===================== */
+.separador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-display);
+}
+.separador::before, .separador::after {
+  content: ''; flex: 1; height: 1px;
+  background: var(--border-dim);
+}
+
+/* ===================== BOTONES SOCIALES ===================== */
+.social-login { display: flex; gap: 10px; margin-bottom: 24px; }
+
+.btn-social {
+  flex: 1;
+  padding: 11px 0;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.btn-google i { color: #ea4335; }
+.btn-google:hover { border-color: #ea4335; box-shadow: 0 0 14px rgba(234,67,53,0.2); background: rgba(234,67,53,0.05); }
+
+.btn-facebook i { color: #4267b2; }
+.btn-facebook:hover { border-color: #4267b2; box-shadow: 0 0 14px rgba(66,103,178,0.2); background: rgba(66,103,178,0.05); }
+
+/* ===================== ENLACES INFERIORES ===================== */
+.enlace-login,
+.enlace-registro {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.enlace-login a,
+.enlace-registro a {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: text-shadow 0.2s;
+}
+.enlace-login a:hover,
+.enlace-registro a:hover {
+  text-shadow: 0 0 10px rgba(255,92,0,0.6);
+}

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Americatech — Tecnología Premium</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="estiloCarruselOfertas.css">
+  <style>
+    /* ===== HERO BANNER ===== */
+    .hero {
+      position: relative;
+      height: 480px;
+      overflow: hidden;
+      background: var(--bg-deep);
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      display: flex;
+      align-items: center;
+    }
+    .hero-slide.active { opacity: 1; }
+    .hero-slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.35);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 80px;
+      animation: heroIn 0.6s ease both;
+    }
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateX(-30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .hero-tag {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #ff5c00;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 30px; height: 2px;
+      background: #ff5c00;
+      box-shadow: 0 0 8px rgba(255,92,0,0.6);
+    }
+    .hero-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #e8f4ff;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+      text-shadow: 0 0 40px rgba(255,92,0,0.15);
+    }
+    .hero-title span { color: #ff5c00; }
+    .hero-sub {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 15px;
+      color: #5a7a99;
+      margin-bottom: 28px;
+      max-width: 440px;
+      line-height: 1.6;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 28px;
+      background: linear-gradient(90deg, #cc3300, #ff5c00);
+      color: #020408;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+    .hero-cta:hover {
+      box-shadow: 0 0 28px rgba(255,92,0,0.5);
+      transform: translateY(-2px);
+      color: #020408;
+    }
+    /* Indicadores hero */
+    .hero-indicators {
+      position: absolute;
+      bottom: 24px;
+      left: 80px;
+      display: flex;
+      gap: 8px;
+      z-index: 3;
+    }
+    .hero-dot {
+      width: 24px; height: 3px;
+      border-radius: 2px;
+      background: rgba(255,92,0,0.25);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .hero-dot.active {
+      width: 40px;
+      background: #ff5c00;
+      box-shadow: 0 0 8px rgba(255,92,0,0.6);
+    }
+    /* Línea lateral hero */
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, transparent, #ff5c00, transparent);
+    }
+
+    /* ===== CATEGORÍAS ===== */
+    .cats-section {
+      padding: 60px 32px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-dim);
+    }
+    .section-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #ff5c00;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      color: #e8f4ff;
+      margin-bottom: 36px;
+    }
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .cat-card {
+      background: var(--bg-surface);
+      border: 1px solid rgba(255,92,0,0.1);
+      border-radius: 10px;
+      padding: 28px 16px;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+    .cat-card:hover {
+      border-color: rgba(255,92,0,0.5);
+      box-shadow: 0 0 20px rgba(255,92,0,0.08), 0 8px 24px rgba(0,0,0,0.4);
+      transform: translateY(-4px);
+      color: inherit;
+    }
+    .cat-icon {
+      font-size: 28px;
+      color: #ff5c00;
+      margin-bottom: 12px;
+      display: block;
+      filter: drop-shadow(0 0 8px rgba(255,92,0,0.4));
+      transition: transform 0.3s;
+    }
+    .cat-card:hover .cat-icon { transform: scale(1.15); }
+    .cat-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a0bcd0;
+      transition: color 0.3s;
+    }
+    .cat-card:hover .cat-name { color: #ff5c00; }
+
+    /* ===== BANNER PROMO ===== */
+    .promo-banner {
+      margin: 0;
+      padding: 48px 32px;
+      background: linear-gradient(135deg, #020408 0%, #040d1a 50%, #020408 100%);
+      border-top: 1px solid rgba(255,92,0,0.08);
+      border-bottom: 1px solid rgba(255,92,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 100%;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .promo-banner::before {
+      content: '';
+      position: absolute;
+      left: -100px; top: -100px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(204,51,0,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .promo-text { position: relative; z-index: 1; }
+    .promo-text h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #e8f4ff;
+      margin-bottom: 8px;
+    }
+    .promo-text h3 span { color: #ff5c00; }
+    .promo-text p { font-size: 14px; color: #5a7a99; }
+    .promo-stats {
+      display: flex;
+      gap: 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #ff5c00;
+      text-shadow: 0 0 16px rgba(255,92,0,0.4);
+      display: block;
+    }
+    .stat-label { font-size: 11px; color: #5a7a99; letter-spacing: 0.1em; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="navegacion">
+      <a class="navbar-brand" href="index.html">
+        <img src="imagenes/logoAmericatech.png" alt="Logo Americatech" class="logoHeader">
+      </a>
+      <nav class="menu">
+        <div class="dropdown">
+          <a href="#">Computación</a>
+          <div class="dropdown-content">
+            <a href="#">Notebooks</a>
+            <a href="#">All in One</a>
+            <a href="#">Monitores</a>
+            <a href="#">Desktop</a>
+            <a href="#">Refurbished</a>
+          </div>
+        </div>
+        <div class="dropdown">
+          <a href="#">Tablets</a>
+          <!-- ===== HEADER ===== -->
+          <!-- ESTO ES PARA CUANDO HAY MAS VARIEDAD DE TABLETS 
+          <div class="dropdown-content">
+            <a href="#">iPad</a>
+            <a href="#">Samsung</a>
+            <a href="#">Accesorios Tablet</a>
+          </div> -->
+        </div>
+        <div class="dropdown">
+          <a href="#">Audio y Video</a>
+          <div class="dropdown-content">
+            <a href="#">Audífonos</a>
+            <a href="#">cámaras</a>
+            <a href="#">Parlantes</a>
+          </div>
+        </div>
+        <div class="dropdown">
+          <a href="#">Accesorios</a>
+          <div class="dropdown-content"> 
+            <a href="#">Mouse</a>
+            <a href="#">Teclados</a>
+            <a href="#">Cargadores</a>
+          </div>
+        </div>
+        <div class="dropdown ofertas">
+          <a href="#">Ofertas 🔥</a>
+          <div class="dropdown-content">
+            <a href="#">Descuentos</a>
+            <a href="#">Liquidación</a>
+          </div>
+        </div>
+        <div class="search-icon"><i class="fas fa-search"></i></div>
+      </nav>
+      <nav class="menu-right">
+        <a class="nav-link" href="iniciarSesion.html">Ingresar / Registrarse</a>
+        <a class="nav-link carrito" href="#"><i class="fas fa-shopping-cart"></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-slide active" id="slide-0">
+      <img src="imagenes/carrusel1/pcgamer.webp" alt="Slide 1">
+      <div class="hero-content">
+        <p class="hero-tag">Nuevo lanzamiento</p>
+        <h1 class="hero-title">Potencia tu<br><span>Setup Gamer</span></h1>
+        <p class="hero-sub">Monitores, periféricos y componentes de última generación para llevar tu experiencia al siguiente nivel.</p>
+        <a href="#" class="hero-cta"><i class="fas fa-bolt"></i> Ver Ofertas</a>
+      </div>
+    </div>
+    <div class="hero-slide" id="slide-1">
+      <img src="imagenes/carrusel1/notebook.jpg" alt="Slide 2">
+      <div class="hero-content">
+        <p class="hero-tag">Tecnología premium</p>
+        <h1 class="hero-title">Notebooks<br><span>Pro Series</span></h1>
+        <p class="hero-sub">Rendimiento extremo para trabajo, diseño y gaming. Elige tu próxima máquina.</p>
+        <a href="#" class="hero-cta"><i class="fas fa-bolt"></i> Explorar</a>
+      </div>
+    </div>
+    <div class="hero-slide" id="slide-2">
+      <img src="imagenes/carrusel1/audifonos.jpg" alt="Slide 3">
+      <div class="hero-content">
+        <p class="hero-tag">Audio inmersivo</p>
+        <h1 class="hero-title">Sonido que<br><span>Domina</span></h1>
+        <p class="hero-sub">Audífonos y parlantes con tecnología de cancelación de ruido activa.</p>
+        <a href="#" class="hero-cta"><i class="fas fa-bolt"></i> Descubrir</a>
+      </div>
+    </div>
+    <div class="hero-indicators" id="heroIndicators"></div>
+  </section>
+
+  <!-- ===== CATEGORÍAS ===== -->
+  <section class="cats-section">
+    <p class="section-label">Explora</p>
+    <h2 class="section-title">Categorías</h2>
+    <div class="cats-grid">
+      <a class="cat-card" href="#">
+        <i class="fas fa-laptop cat-icon"></i>
+        <span class="cat-name">Computación</span>
+      </a>
+      <a class="cat-card" href="#">
+        <i class="fas fa-tablet-alt cat-icon"></i>
+        <span class="cat-name">Tablets</span>
+      </a>
+      <a class="cat-card" href="#">
+        <i class="fas fa-headphones-alt cat-icon"></i>
+        <span class="cat-name">Audio y Video</span>
+      </a>
+      <a class="cat-card" href="#">
+        <i class="fas fa-gamepad cat-icon"></i>
+        <span class="cat-name">Gaming</span>
+      </a>
+      <a class="cat-card" href="#">
+        <i class="fas fa-plug cat-icon"></i>
+        <span class="cat-name">Accesorios</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== CARRUSEL OFERTAS ===== -->
+  <section class="ofertas-section">
+    <p class="ofertas-label">Los mejores productos</p>
+    <h2 class="ofertas-titulo">OFERTAS DESTACADAS</h2>
+    <div class="ofertas-divider">&#9670;</div>
+    <div class="slider-outer">
+      <div class="slider-track" id="track">
+        <div class="slide">
+          <a class="product-card" href="#">
+            <div class="img-wrap">
+              <img src="imagenes/productos/AIO200G4I5.png" alt="HP ALL-IN-ONE 200 G4 I5">
+              <span class="badge">-22%</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">HP ALL-IN-ONE 200 G4 I5 10ª GEN | 8GB RAM | SSD 256GB | WIN 11 | REFURBISHED</p>
+              <div class="price-wrap">
+                <span class="price-old">$499.990</span>
+                <span class="price-new">$349.990</span>
+              </div>
+              <span class="btn-cart">Añadir al carrito</span>
+            </div>
+          </a>
+        </div>
+        <div class="slide">
+          <a class="product-card" href="#">
+            <div class="img-wrap">
+              <img src="imagenes/productos/HP280I7.jpg" alt="HP280I7">
+              <span class="badge">-46%</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">HP 280 G4 SFF I7 REFURBISHED | 16GB RAM | 1TB HDD | MONITOR HP 21.5″ | WIN 11</p>
+              <div class="price-wrap">
+                <span class="price-old">$699.990</span>
+                <span class="price-new">$379.990</span>
+              </div>
+              <span class="btn-cart">Añadir al carrito</span>
+            </div>
+          </a>
+        </div>
+        <div class="slide">
+          <a class="product-card" href="#">
+            <div class="img-wrap">
+              <img src="imagenes/productos/HP348.png" alt="HP348">
+              <span class="badge">-48%</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">HP 348 G7 REFURBISHED | I7-10510U | 16GB RAM | 256GB SSD | 14” FHD | WIN 11</p>
+              <div class="price-wrap">
+                <span class="price-old">$649.990</span>
+                <span class="price-new">$339.990</span>
+              </div>
+              <span class="btn-cart">Añadir al carrito</span>
+            </div>
+          </a>
+        </div>
+        <div class="slide">
+          <a class="product-card" href="#">
+            <div class="img-wrap">
+              <img src="imagenes/productos/MEETONE.png" alt="MeetOne">
+              <span class="badge">-83%</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">WEBCAM E4U MEETONE FULL HD 1080P</p>
+              <div class="price-wrap">
+                <span class="price-old">$229.990</span>
+                <span class="price-new">$39.990</span>
+              </div>
+              <span class="btn-cart">Añadir al carrito</span>
+            </div>
+          </a>
+        </div>
+        <div class="slide">
+          <a class="product-card" href="#">
+            <div class="img-wrap">
+              <img src="https://picsum.photos/300/300?random=45" alt="Audífonos">
+              <span class="badge">-25%</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">Audífonos Pro — Cancelación de Ruido Activa</p>
+              <div class="price-wrap">
+                <span class="price-old">$189.990</span>
+                <span class="price-new">$139.990</span>
+              </div>
+              <span class="btn-cart">Añadir al carrito</span>
+            </div>
+          </a>
+        </div>
+        <div class="slide">
+          <a class="product-card" href="#">
+            <div class="img-wrap">
+              <img src="https://picsum.photos/300/300?random=46" alt="Teclado">
+              <span class="badge">-18%</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">Teclado Mecánico RGB — Switch Red Lineal</p>
+              <div class="price-wrap">
+                <span class="price-old">$79.990</span>
+                <span class="price-new">$64.990</span>
+              </div>
+              <span class="btn-cart">Añadir al carrito</span>
+            </div>
+          </a>
+        </div>
+        <div class="slide">
+          <a class="product-card" href="#">
+            <div class="img-wrap">
+              <img src="https://picsum.photos/300/300?random=47" alt="Mouse">
+              <span class="badge">-20%</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">Mouse Gamer 16000 DPI — 7 Botones Prog.</p>
+              <div class="price-wrap">
+                <span class="price-old">$49.990</span>
+                <span class="price-new">$39.990</span>
+              </div>
+              <span class="btn-cart">Añadir al carrito</span>
+            </div>
+          </a>
+        </div>
+        <div class="slide">
+          <a class="product-card" href="#">
+            <div class="img-wrap">
+              <img src="https://picsum.photos/300/300?random=48" alt="Webcam">
+              <span class="badge">-15%</span>
+            </div>
+            <div class="card-body">
+              <p class="card-title">Webcam 4K Ultra HD — Micrófono Integrado</p>
+              <div class="price-wrap">
+                <span class="price-old">$99.990</span>
+                <span class="price-new">$84.990</span>
+              </div>
+              <span class="btn-cart">Añadir al carrito</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- ===== PROMO BANNER ===== -->
+  <div class="promo-banner">
+    <div class="promo-text">
+      <h3>Envío <span>Gratis</span> en todo Chile</h3>
+      <p>En compras sobre $50.000 — Despacho en 24–48 hrs hábiles</p>
+    </div>
+    <div class="promo-stats">
+      <div class="stat">
+        <span class="stat-num">+15K</span>
+        <span class="stat-label">Clientes</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">+500</span>
+        <span class="stat-label">Productos</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4.9★</span>
+        <span class="stat-label">Valoración</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h2>Americatech</h2>
+        <p>Soluciones tecnológicas modernas y eficientes para el Chile digital.</p>
+      </div>
+      <div class="footer-portales">
+        <h4>Portales</h4>
+        <div class="portales-icons">
+          <a href="https://www.falabella.com" target="_blank"><img src="imagenes/portales/falabella.png" alt="Falabella"></a>
+          <a href="https://www.paris.cl" target="_blank"><img src="imagenes/portales/paris.png" alt="París"></a>
+          <a href="https://simple.ripley.cl" target="_blank"><img src="imagenes/portales/ripley.png" alt="Ripley"></a>
+          <a href="https://www.walmart.com" target="_blank"><img src="imagenes/portales/walmart.png" alt="Walmart"></a>
+          <a href="https://www.mercadolibre.cl" target="_blank"><img src="imagenes/portales/meli.png" alt="Mercado Libre"></a>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Avenida del Valle 570, Huechuraba, Chile</p>
+        <p><i class="fas fa-phone"></i> +56 9 1234 5678</p>
+        <p><i class="fas fa-envelope"></i> contacto@americatech.cl</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Americatech — Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    /* ===== HERO SLIDER ===== */
+    const heroSlides = document.querySelectorAll('.hero-slide');
+    const heroIndc   = document.getElementById('heroIndicators');
+    let heroIdx = 0, heroTimer;
+
+    heroSlides.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'hero-dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => { heroGoTo(i); clearInterval(heroTimer); heroTimer = setInterval(() => heroGoTo((heroIdx+1)%heroSlides.length), 4500); };
+      heroIndc.appendChild(d);
+    });
+
+    function heroGoTo(n) {
+      heroSlides[heroIdx].classList.remove('active');
+      heroIndc.querySelectorAll('.hero-dot')[heroIdx].classList.remove('active');
+      heroIdx = n;
+      heroSlides[heroIdx].classList.add('active');
+      heroIndc.querySelectorAll('.hero-dot')[heroIdx].classList.add('active');
+    }
+    heroTimer = setInterval(() => heroGoTo((heroIdx+1) % heroSlides.length), 4500);
+  </script>
+  <script src="transiciones.js"></script>
+</body>
+</html>
